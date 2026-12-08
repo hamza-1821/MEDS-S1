@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/riscv/riscv-unified-db/main/spec/schemas/config_schema.json
+# SPDX-License-Identifier: Apache-2.0
+# MEDS-S1 initial RV64I ACT target.
+# Sm is declared only so UDB can define MXLEN. This configuration does not
+# claim standard machine-mode CSRs, Zicsr, U-mode, PMP, or other extensions.
+# Privileged tests remain disabled in test_config.yaml.
+---
+$schema: config_schema.json#
+kind: architecture configuration
+type: fully configured
+name: s1_base
+description: MEDS-S1 RV64I initial ACT target; unprivileged instruction testing only, without standard machine-mode CSRs.
+implemented_extensions:
+  - { name: I, version: "= 2.1" }
+  - { name: Sm, version: "= 1.11.0" }
+params:
+  # XLEN and physical address space.
+  MXLEN: 64
+  PHYS_ADDR_WIDTH: 40
+  M_MODE_ENDIANNESS: little
+
+  # No standard machine-mode CSR file in this initial target.
+  MISA_CSR_IMPLEMENTED: false
+  MARCHID_IMPLEMENTED: false
+  MIMPID_IMPLEMENTED: false
+  VENDOR_ID_BANK: 0x0
+  VENDOR_ID_OFFSET: 0x0
+  MTVEC_ACCESS: ro
+  MTVEC_MODES: [0]
+  MTVEC_ILLEGAL_WRITE_BEHAVIOR: custom
+  MTVAL_WIDTH: 64
+  REPORT_VA_IN_MTVAL_ON_BREAKPOINT: false
+  REPORT_VA_IN_MTVAL_ON_LOAD_MISALIGNED: false
+  REPORT_VA_IN_MTVAL_ON_STORE_AMO_MISALIGNED: false
+  REPORT_VA_IN_MTVAL_ON_INSTRUCTION_MISALIGNED: false
+  REPORT_VA_IN_MTVAL_ON_LOAD_ACCESS_FAULT: false
+  REPORT_VA_IN_MTVAL_ON_STORE_AMO_ACCESS_FAULT: false
+  REPORT_VA_IN_MTVAL_ON_INSTRUCTION_ACCESS_FAULT: false
+  REPORT_ENCODING_IN_MTVAL_ON_ILLEGAL_INSTRUCTION: false
+
+  # No standard trap/CSR machinery is claimed by this initial RV64I target.
+  PRECISE_SYNCHRONOUS_EXCEPTIONS: false
+  TRAP_ON_ECALL_FROM_M: true
+  TRAP_ON_EBREAK: true
+  TRAP_ON_UNIMPLEMENTED_INSTRUCTION: true
+  TRAP_ON_RESERVED_INSTRUCTION: true
+  TRAP_ON_UNIMPLEMENTED_CSR: true
+  TRAP_ON_ILLEGAL_WLRL: false
+  NON_STANDARD_EXTENSION_IMPLEMENTED: false
+  WFI_FINITE: false
+  WFI_U_MODE: false
+
+  # Misaligned scalar loads/stores are not claimed as supported.
+  MISALIGNED_LDST: false
+  MISALIGNED_LDST_EXCEPTION_PRIORITY: high
+
+  # PMA configuration granularity: 8-byte granule for the 64-bit data path.
+  PMA_GRANULARITY: 12
+
+  # No performance-counter CSRs in this initial target.
+  MCOUNTINHIBIT_IMPLEMENTED: false
+  HPM_COUNTER_EN: [false, false, false, false, false, false, false, false,
+                   false, false, false, false, false, false, false, false,
+                   false, false, false, false, false, false, false, false,
+                   false, false, false, false, false, false, false, false]
+  MCOUNTENABLE_EN: [false, false, false, false, false, false, false, false,
+                    false, false, false, false, false, false, false, false,
+                    false, false, false, false, false, false, false, false,
+                    false, false, false, false, false, false, false, false]
+
+  # PMP is not implemented in the current RTL target.
+  NUM_PMP_ENTRIES: 0

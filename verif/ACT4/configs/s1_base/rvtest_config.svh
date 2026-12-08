@@ -1,0 +1,7 @@
+`ifndef MEDS_S1_RVTEST_CONFIG_SVH
+`define MEDS_S1_RVTEST_CONFIG_SVH
+
+`define XLEN 64
+`define I_SUPPORTED
+
+`endif /* MEDS_S1_RVTEST_CONFIG_SVH */

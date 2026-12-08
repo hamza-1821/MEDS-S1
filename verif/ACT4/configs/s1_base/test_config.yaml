@@ -1,0 +1,9 @@
+name: s1_base
+compiler_exe: riscv64-unknown-elf-gcc
+objdump_exe: riscv64-unknown-elf-objdump
+ref_model_exe: sail_riscv_sim
+udb_config: s1_base.yaml
+linker_script: link.ld
+dut_include_dir: .
+harts: 1
+include_priv_tests: false
